@@ -1,0 +1,262 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --bg-dark: #0d0d14;
+  --bg-panel: #151520;
+  --accent: #00f0f0;
+  --accent-dim: rgba(0, 240, 240, 0.3);
+  --text: #e8e8f0;
+  --text-muted: #8888a0;
+  --border: #2a2a3a;
+  --glow: rgba(0, 240, 240, 0.4);
+}
+
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--bg-dark);
+  color: var(--text);
+  min-height: 100%;
+  height: 100dvh;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: manipulation;
+  background-image: 
+    radial-gradient(ellipse at 50% 0%, rgba(0, 240, 240, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #0d0d14 0%, #12121a 100%);
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  min-height: 100%;
+  max-width: 100%;
+}
+
+.game-header h1 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 2rem;
+  letter-spacing: 0.4em;
+  color: var(--accent);
+  text-shadow: 0 0 20px var(--glow);
+}
+
+.game-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 120px;
+}
+
+.panel-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.panel-box h3 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.6rem;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.panel-box .stat {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.panel-box.controls ul {
+  list-style: none;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.game-area {
+  position: relative;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--border) 0%, var(--bg-panel) 50%, var(--border) 100%);
+  border-radius: 12px;
+  box-shadow: 
+    0 0 30px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+#gameCanvas {
+  display: block;
+  border-radius: 8px;
+  background: #0a0a12;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 13, 20, 0.92);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-content {
+  text-align: center;
+  padding: 2rem;
+}
+
+.overlay-content h2 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  text-shadow: 0 0 15px var(--glow);
+}
+
+.overlay-content p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-primary {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(180deg, var(--accent) 0%, #00c0c0 100%);
+  color: var(--bg-dark);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px var(--glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  max-width: 100%;
+}
+
+/* Touch controls - shown on touch devices and small screens */
+.touch-controls {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 768px), (hover: none) {
+  .touch-controls {
+    display: flex;
+  }
+  .game-container {
+    padding: 0.5rem;
+  }
+  .game-header h1 {
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+  }
+  .game-main {
+    gap: 0.5rem;
+  }
+  .side-panel {
+    min-width: 72px;
+  }
+  .panel-box {
+    padding: 0.4rem;
+  }
+  .panel-box h3 {
+    font-size: 0.45rem;
+  }
+  .panel-box .stat {
+    font-size: 0.9rem;
+  }
+  .panel-box.controls {
+    display: none;
+  }
+}
+
+.touch-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0.5rem;
+  background: var(--bg-panel);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  color: var(--accent);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  transition: background 0.1s, transform 0.05s;
+}
+
+.touch-btn:active {
+  background: var(--accent);
+  color: var(--bg-dark);
+  transform: scale(0.95);
+}
+
+.touch-dpad {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.touch-left, .touch-right {
+  flex: 0 0 auto;
+}
+
+.touch-down {
+  flex: 0 0 auto;
+}
+
+.touch-hold, .touch-rotate, .touch-drop {
+  flex: 0 1 auto;
+}
